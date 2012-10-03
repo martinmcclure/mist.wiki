@@ -38,4 +38,4 @@ If you want to run the SUnit tests, you'll also need to load OSProcess. In a wor
 
 If you now use the TestRunner to run the Mist tests, they should pass.
 
-As of 2012-10-02, the test consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
+As of 2012-10-02, the tests consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
