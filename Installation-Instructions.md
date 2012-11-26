@@ -1,41 +1,30 @@
 The bootstrap Mist code should run on any Pharo 1.4 (Summer) platform, but the resulting compiled executables will run only on 64-bit Linux.
 
-Get the Mist code:
-
-    cd <someDirectory>
-    git clone git://github.com/martinmcclure/mist.git
-
 Start with Pharo 1.4 (Summer):
 
    <http://gforge.inria.fr/frs/download.php/31258/Pharo-1.4-14557-OneClick.zip>
 
+Mist is loaded from GitHub using the Metacello scripting API, currently in preview. To load the preview Metacello:
 
-Install FileTree using the instructions at 
-   <https://github.com/dalehenrich/filetree>.
-As of 2012-10-02, this has been simplified to:
+    "Bootstrap Metacello 1.0-beta.32, using mcz files"
+    ((Smalltalk at: #ConfigurationOfMetacello) project 
+      version: '1.0-beta.32') load.
 
-    Gofer new
-      url: 'http://ss3.gemstone.com/ss/FileTree';
-      package: 'ConfigurationOfFileTree';
+    "Load the Preview version of Metacello from GitHub"
+    (Smalltalk at: #Metacello) new
+      configuration: 'MetacelloPreview';
+      version: #stable;
+      repository: 'github://dalehenrich/metacello-work:configuration';
       load.
-    ((Smalltalk at: #ConfigurationOfFileTree) project version: #'stable') load.
 
+Now you can load the latest Mist:
 
-In a Monticello Browser, add a repository of type filetree://, with path
-
-     <someDirectory>/mist/packages.
-
-Open the repository. Select Mist>Mist.package, load. You now have Mist loaded.
-
-
-If you want to run the SUnit tests, you'll also need to load OSProcess. In a workspace, execute:
-
-    Gofer new
-      squeaksource: 'MetacelloRepository';
-      package: 'ConfigurationOfOSProcess';
+    Metacello new
+      baseline: 'Mist';
+      repository: 'github://martinmcclure/mist:master/packages';
       load.
-    (Smalltalk at: #ConfigurationOfOSProcess) project bleedingEdge load.
 
+You now have Mist loaded.
 If you now use the TestRunner to run the Mist tests, they should pass.
 
-As of 2012-10-02, the tests consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
+As of 2012-11-25, the tests consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
