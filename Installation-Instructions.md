@@ -22,9 +22,9 @@ Now you can load the latest Mist:
     Metacello new
       baseline: 'Mist';
       repository: 'github://martinmcclure/mist:master/packages';
-      load.
+      load: 'Tests'.
 
 You now have Mist loaded.
 If you now use the TestRunner to run the Mist tests, they should pass.
 
-As of 2012-11-25, the tests consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
+As of 2012-11-26, the tests consist of a series of standalone Fog programs that are on the class side of FogTests. Each program has a FogTest method that compiles and executes the program, and a disassembler test that makes sure the program disassembles correctly.
