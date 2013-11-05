@@ -4,7 +4,9 @@ Start with Pharo 2.0:
 
    <http://www.pharo-project.org/pharo-download/release-2-0>
 
-Mist is loaded from GitHub using the Metacello scripting API, currently in preview. To load the preview Metacello, use the instructions at <https://github.com/dalehenrich/metacello-work>, which as of 2013-11-05 are:
+Mist is loaded from GitHub using the Metacello scripting API, currently in preview. To load the preview Metacello, use the instructions at <https://github.com/dalehenrich/metacello-work>, which as of 2013-11-05 are...
+
+First doIt:
 
     "Get the Metacello configuration (for Pharo users)"
     Gofer new
@@ -12,10 +14,14 @@ Mist is loaded from GitHub using the Metacello scripting API, currently in previ
       package: 'ConfigurationOfMetacello';
       load.
         
+Second doIt. As this loads you will be presented with several warnings that you are loading a new version of a package with unsaved changes. In each case, press "Load" to continue:
+
     "Bootstrap Metacello Preview, using mcz files (#'previewBootstrap' symbolic version"
     ((Smalltalk at: #ConfigurationOfMetacello) project 
       version: #'previewBootstrap') load.
-    
+
+Third doIt:    
+
     "Load the Preview version of Metacello from GitHub"
     (Smalltalk at: #Metacello) new
       configuration: 'MetacelloPreview';
